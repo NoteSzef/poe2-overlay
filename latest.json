@@ -1,0 +1,10 @@
+{
+  "version": "0.2.1",
+  "pub_date": "2026-12-24T10:23:00.169Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRQWlhWEtYemFoblNkTDVZQlJETTVUcjBZN2NHeHVyWVNRbWZKcjlDN3cvWWw0U0t5TU55VmlDRHh0N0Q1UTZVQzZIR1h2bi9KSndocTBVVTd3d1dUVkk1MUsxV3RZdGdNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MTA3Nzc5CWZpbGU6UG9FMiBPdmVybGF5XzAuMi4xX3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjIuMQpYTGpTSGw2cGF2VzRTQmNVUEF5YVh2blR1SFBvWEo1b0JZaDUzWkdqbDU0YVAzZkFrYzJtQ2lnQlRub0w5QlZNQU9OYjdmWXJTOHhvOEJWZzJHVjNCUT09Cg==",
+      "url": "https://raw.githubusercontent.com/NoteSzef/poe2-overlay/updates/poe2-overlay-0.2.1-setup.exe"
+    }
+  }
+}
