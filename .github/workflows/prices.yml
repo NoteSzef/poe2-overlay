@@ -1,0 +1,41 @@
+name: prices
+
+on:
+  schedule:
+    # Off the full hour, when scheduled runs are delayed the most.
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prices
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      # Previous files are kept for categories that fail this time.
+      - name: Fetch the published data
+        run: git clone -q --depth 1 --branch data "$REMOTE" out || mkdir -p out
+        env:
+          REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+
+      - name: Update prices
+        run: node mirror.mjs out
+        env:
+          # Set the repository variable LEAGUES to publish more than the current league.
+          LEAGUES: ${{ vars.LEAGUES }}
+
+      - name: Publish
+        run: sh publish.sh out "$REMOTE"
+        env:
+          REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
